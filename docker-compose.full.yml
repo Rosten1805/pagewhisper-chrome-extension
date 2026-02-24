@@ -1,0 +1,123 @@
+# =============================================================================
+# PageWhisper — Docker Compose (Full Stack)
+#
+# Complete development environment with all Phase C services
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.full.yml up
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # Extension Builder
+  # ---------------------------------------------------------------------------
+  extension:
+    build:
+      context: .
+      target: development
+    volumes:
+      - .:/app
+      - /app/node_modules
+    working_dir: /app
+    command: npm run dev
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - api
+
+  # ---------------------------------------------------------------------------
+  # Backend API (Phase C - SaaS)
+  # ---------------------------------------------------------------------------
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - HOST=0.0.0.0
+      - DATABASE_URL=postgresql://pagewhisper:pagewhisper_dev@db:5432/pagewhisper
+      - REDIS_URL=redis://cache:6379
+      - JWT_SECRET=dev-jwt-secret-change-in-production
+      - CORS_ORIGINS=chrome-extension://*,http://localhost:*
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_started
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL Database (Phase C)
+  # ---------------------------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pagewhisper
+      POSTGRES_PASSWORD: pagewhisper_dev
+      POSTGRES_DB: pagewhisper
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./server/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pagewhisper -d pagewhisper"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # Redis Cache (Phase C)
+  # ---------------------------------------------------------------------------
+  cache:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # ---------------------------------------------------------------------------
+  # Database Admin (Optional - pgAdmin)
+  # ---------------------------------------------------------------------------
+  # admin:
+  #   image: dpage/pgadmin4:latest
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: admin@pagewhisper.dev
+  #     PGADMIN_DEFAULT_PASSWORD: admin
+  #   ports:
+  #     - "5050:80"
+  #   depends_on:
+  #     - db
+
+  # ---------------------------------------------------------------------------
+  # Redis Admin (Optional - Redis Commander)
+  # ---------------------------------------------------------------------------
+  # redis-admin:
+  #   image: rediscommander/redis-commander:latest
+  #   environment:
+  #     - REDIS_HOSTS=local:cache:6379
+  #   ports:
+  #     - "8081:8081"
+  #   depends_on:
+  #     - cache
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  default:
+    name: pagewhisper-network

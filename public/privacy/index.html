@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageWhisper - Privacy Policy</title>
+  <style>
+    :root {
+      --color-bg: #000000;
+      --color-surface: #0a0a0a;
+      --color-surface-hover: #1a1a1a;
+      --color-primary: #9d3be1;
+      --color-primary-hover: #b85ef0;
+      --color-text: #ffffff;
+      --color-text-secondary: #a0a0a0;
+      --color-border: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header h1 {
+      font-size: 32px;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: var(--color-text-secondary);
+    }
+
+    .logo {
+      height: 80px;
+      margin-bottom: 16px;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+
+    .section p, .section ul {
+      color: var(--color-text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .section ul {
+      padding-left: 24px;
+    }
+
+    .section li {
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      background: var(--color-surface);
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 3px solid var(--color-primary);
+      margin: 16px 0;
+    }
+
+    .highlight p {
+      margin-bottom: 0;
+    }
+
+    .update-date {
+      color: var(--color-text-secondary);
+      font-size: 14px;
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--color-text-secondary);
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="../icons/logo-pagewhisper.png" alt="PageWhisper Logo" class="logo" onerror="this.style.display='none'">
+      <h1>PageWhisper Privacy Policy</h1>
+      <p>Your privacy is important to us</p>
+    </div>
+
+    <div class="section">
+      <h2>1. Data Collection</h2>
+      <p>PageWhisper is designed with privacy as a core principle. We collect <strong>minimal to no data</strong> from our users:</p>
+      <ul>
+        <li><strong>No personal information</strong> is collected or stored on our servers</li>
+        <li><strong>No browsing history</strong> is recorded or transmitted</li>
+        <li><strong>No analytics</strong> are collected unless you explicitly opt-in</li>
+        <li><strong>No third-party trackers</strong> are used in this extension</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. API Key Storage</h2>
+      <p>PageWhisper uses your own OpenRouter API key to access AI services:</p>
+      <ul>
+        <li>Your API key is stored <strong>locally</strong> in your browser using <code>chrome.storage.local</code></li>
+        <li>Your API key <strong>never leaves your device</strong> except when making direct requests to OpenRouter</li>
+        <li>API keys are encrypted at the OS level on most platforms</li>
+        <li>We <strong>do not</strong> have access to your API key</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>Your API key is yours.</strong> We never see it, store it on our servers, or share it with anyone.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>3. Data Processing</h2>
+      <p>When you use PageWhisper to extract and convert UI components:</p>
+      <ul>
+        <li>DOM content from web pages is processed <strong>locally</strong> in your browser</li>
+        <li>Cleaned HTML/CSS is sent to <strong>OpenRouter API</strong> (using your API key) for AI conversion</li>
+        <li>Generated code is returned directly to your browser</li>
+        <li>We <strong>do not</strong> store or have access to the content you process</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. Cache Storage</h2>
+      <p>PageWhisper caches AI responses locally to improve performance:</p>
+      <ul>
+        <li>Cache is stored in <code>chrome.storage.local</code></li>
+        <li>Cached data includes only the AI-generated code, not your personal data</li>
+        <li>You can clear the cache at any time from the Options page</li>
+        <li>Cache data <strong>never leaves your device</strong></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. Third-Party Services</h2>
+      <p>PageWhisper communicates with the following third-party service:</p>
+      <ul>
+        <li><strong>OpenRouter API</strong> (<code>https://openrouter.ai</code>) - Used for AI code generation</li>
+      </ul>
+      <p>Your use of OpenRouter is governed by their own privacy policy and terms of service.</p>
+    </div>
+
+    <div class="section">
+      <h2>6. Optional Telemetry</h2>
+      <p>If you choose to opt-in to anonymous telemetry:</p>
+      <ul>
+        <li>We collect <strong>anonymous usage statistics</strong> (feature usage, error rates)</li>
+        <li><strong>No personal identifiers</strong> are included</li>
+        <li><strong>No page content</strong> or extracted data is ever transmitted</li>
+        <li>You can disable telemetry at any time from the Options page</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. Permissions</h2>
+      <p>PageWhisper requests the following browser permissions:</p>
+      <ul>
+        <li><strong>activeTab</strong> - To access the current page when you click the extension</li>
+        <li><strong>storage</strong> - To save your settings and cache locally</li>
+        <li><strong>unlimitedStorage</strong> (optional) - To store larger caches</li>
+        <li><strong>Host permission for openrouter.ai</strong> - To make API calls to OpenRouter</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. Children's Privacy</h2>
+      <p>PageWhisper is not intended for children under 13. We do not knowingly collect any information from children.</p>
+    </div>
+
+    <div class="section">
+      <h2>9. Changes to This Policy</h2>
+      <p>We may update this privacy policy from time to time. We will notify users of any significant changes through the extension's update notes.</p>
+    </div>
+
+    <div class="section">
+      <h2>10. Contact</h2>
+      <p>If you have questions about this privacy policy or PageWhisper's data practices, please contact us:</p>
+      <ul>
+        <li>GitHub: <a href="https://github.com/cristina-gomez/pagewhisper/issues" style="color: var(--color-primary);">github.com/cristina-gomez/pagewhisper</a></li>
+        <li>Email: privacy@pagewhisper.dev</li>
+      </ul>
+    </div>
+
+    <p class="update-date">Last updated: February 24, 2026</p>
+
+    <div class="footer">
+      <p>Developed by <a href="https://www.cristinagomez-limon.com" target="_blank">Cristina Gómez-Limón</a></p>
+    </div>
+  </div>
+</body>
+</html>

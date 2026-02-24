@@ -1,0 +1,120 @@
+# =============================================================================
+# PageWhisper — Release Pipeline
+#
+# This workflow builds and publishes the extension to Chrome Web Store.
+# Triggered manually or when a new GitHub release is created.
+#
+# Required secrets:
+#   - CHROME_WEB_STORE_CLIENT_ID: OAuth client ID for CWS API
+#   - CHROME_WEB_STORE_CLIENT_SECRET: OAuth client secret
+#   - CHROME_WEB_STORE_REFRESH_TOKEN: OAuth refresh token
+#   - EXTENSION_ID: Chrome Web Store extension ID
+# =============================================================================
+
+name: Release to Chrome Web Store
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: 'Publish as draft'
+        required: false
+        default: 'true'
+        type: boolean
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  build:
+    name: Build Extension
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build extension
+        run: npm run build
+
+      - name: Create extension package
+        run: |
+          cd dist
+          zip -r ../pagewhisper-extension.zip .
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-package
+          path: pagewhisper-extension.zip
+          retention-days: 30
+
+  publish:
+    name: Publish to Chrome Web Store
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.event.inputs.draft != 'true')
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: extension-package
+
+      - name: Publish to Chrome Web Store
+        uses: mnao305/chrome-extension-upload@v5.0.0
+        with:
+          file-path: pagewhisper-extension.zip
+          extension-id: ${{ secrets.EXTENSION_ID }}
+          client-id: ${{ secrets.CHROME_WEB_STORE_CLIENT_ID }}
+          client-secret: ${{ secrets.CHROME_WEB_STORE_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.CHROME_WEB_STORE_REFRESH_TOKEN }}
+          publish: true
+
+      - name: Create GitHub release asset
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v1
+        with:
+          files: pagewhisper-extension.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Optional: Create a draft for testing
+  publish-draft:
+    name: Create Draft in Chrome Web Store
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.draft == 'true'
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: extension-package
+
+      - name: Upload to Chrome Web Store (draft)
+        uses: mnao305/chrome-extension-upload@v5.0.0
+        with:
+          file-path: pagewhisper-extension.zip
+          extension-id: ${{ secrets.EXTENSION_ID }}
+          client-id: ${{ secrets.CHROME_WEB_STORE_CLIENT_ID }}
+          client-secret: ${{ secrets.CHROME_WEB_STORE_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.CHROME_WEB_STORE_REFRESH_TOKEN }}
+          publish: false

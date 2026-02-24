@@ -1,0 +1,17 @@
+# =============================================================================
+# PageWhisper — Docker Compose Override
+#
+# Local development overrides - automatically loaded by docker-compose
+# =============================================================================
+
+services:
+  extension:
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - DEBUG=pagewhisper:*
+    command: npm run dev
+    stdin_open: true
+    tty: true

@@ -1,0 +1,198 @@
+{
+  "extension_name": {
+    "message": "PageWhisper - AI UI Component Extractor",
+    "description": "The name of the extension"
+  },
+  "extension_short_name": {
+    "message": "PageWhisper",
+    "description": "The short name of the extension"
+  },
+  "extension_description": {
+    "message": "Extract UI components from any webpage and convert them to production-ready code with AI. Supports React, Vue, Angular, Svelte, and more.",
+    "description": "The description of the extension"
+  },
+  "browser_action_title": {
+    "message": "PageWhisper - Extract UI Components",
+    "description": "The title of the browser action button"
+  },
+  "popup_title": {
+    "message": "Extract a Component",
+    "description": "Title shown in the popup"
+  },
+  "popup_description": {
+    "message": "Click the button below to select an element on the page to convert.",
+    "description": "Description shown in the popup"
+  },
+  "select_element": {
+    "message": "Select Element",
+    "description": "Button to start element selection"
+  },
+  "selecting_title": {
+    "message": "Select an Element",
+    "description": "Title shown during element selection"
+  },
+  "selecting_description": {
+    "message": "Hover over elements on the page and click to select one. Press ESC to cancel.",
+    "description": "Description shown during element selection"
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Cancel button text"
+  },
+  "target_framework": {
+    "message": "Target Framework",
+    "description": "Label for framework selector"
+  },
+  "processing_extracting": {
+    "message": "Extracting",
+    "description": "Processing step: extracting"
+  },
+  "processing_cleaning": {
+    "message": "Cleaning",
+    "description": "Processing step: cleaning"
+  },
+  "processing_detecting": {
+    "message": "Detecting",
+    "description": "Processing step: detecting framework"
+  },
+  "processing_building_prompt": {
+    "message": "Building prompt",
+    "description": "Processing step: building prompt"
+  },
+  "processing_checking_cache": {
+    "message": "Checking cache",
+    "description": "Processing step: checking cache"
+  },
+  "processing_converting": {
+    "message": "Converting",
+    "description": "Processing step: converting with AI"
+  },
+  "processing_storing": {
+    "message": "Storing",
+    "description": "Processing step: storing result"
+  },
+  "success_generated_code": {
+    "message": "Generated Code",
+    "description": "Header for generated code section"
+  },
+  "copy_code": {
+    "message": "Copy Code",
+    "description": "Button to copy code"
+  },
+  "new_extraction": {
+    "message": "New",
+    "description": "Button for new extraction"
+  },
+  "view_all_lines": {
+    "message": "View all",
+    "description": "Button to expand code view"
+  },
+  "collapse": {
+    "message": "Collapse",
+    "description": "Button to collapse code view"
+  },
+  "lines": {
+    "message": "lines",
+    "description": "Word for lines of code"
+  },
+  "nodes": {
+    "message": "Nodes",
+    "description": "Label for node count"
+  },
+  "attempts": {
+    "message": "Attempts",
+    "description": "Label for attempt count"
+  },
+  "error_title": {
+    "message": "Error",
+    "description": "Error state title"
+  },
+  "try_again": {
+    "message": "Try Again",
+    "description": "Button to retry after error"
+  },
+  "options_title": {
+    "message": "Settings",
+    "description": "Options page title"
+  },
+  "options_api_key_title": {
+    "message": "OpenRouter API Key",
+    "description": "API key section title"
+  },
+  "options_api_key_description": {
+    "message": "Get your API key at openrouter.ai/keys. Free models work without credits!",
+    "description": "API key section description"
+  },
+  "validate": {
+    "message": "Validate",
+    "description": "Button to validate API key"
+  },
+  "valid": {
+    "message": "Valid",
+    "description": "API key validation success"
+  },
+  "invalid": {
+    "message": "Invalid",
+    "description": "API key validation failure"
+  },
+  "free_models": {
+    "message": "Free Models",
+    "description": "Section title for free models"
+  },
+  "free_models_description": {
+    "message": "These models are 100% free - no credits required!",
+    "description": "Description for free models section"
+  },
+  "premium_models": {
+    "message": "Premium Models",
+    "description": "Section title for premium models"
+  },
+  "premium_models_description": {
+    "message": "Higher quality - requires OpenRouter credits",
+    "description": "Description for premium models section"
+  },
+  "save_settings": {
+    "message": "Save Settings",
+    "description": "Button to save settings"
+  },
+  "saving": {
+    "message": "Saving...",
+    "description": "Saving in progress"
+  },
+  "settings_saved": {
+    "message": "Settings saved successfully!",
+    "description": "Success message after saving"
+  },
+  "clear_cache": {
+    "message": "Clear Cache",
+    "description": "Button to clear cache"
+  },
+  "cache_cleared": {
+    "message": "Cache cleared!",
+    "description": "Success message after clearing cache"
+  },
+  "reset_all": {
+    "message": "Reset All",
+    "description": "Button to reset all settings"
+  },
+  "cache_stats": {
+    "message": "Cache Stats",
+    "description": "Cache statistics section title"
+  },
+  "entries": {
+    "message": "Entries",
+    "description": "Label for cache entry count"
+  },
+  "size": {
+    "message": "Size",
+    "description": "Label for cache size"
+  },
+  "back": {
+    "message": "Back",
+    "description": "Back button"
+  },
+  "component_extracted": {
+    "message": "Extracted Component",
+    "description": "Header for extracted component info"
+  }
+}

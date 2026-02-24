@@ -1,0 +1,82 @@
+# =============================================================================
+# PageWhisper — Docker Compose
+#
+# Development environment with extension build and future backend support
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # Extension Builder
+  # ---------------------------------------------------------------------------
+  extension:
+    build:
+      context: .
+      target: development
+    volumes:
+      - .:/app
+      - /app/node_modules
+    working_dir: /app
+    command: npm run dev
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+
+  # ---------------------------------------------------------------------------
+  # Extension Build (production)
+  # ---------------------------------------------------------------------------
+  builder:
+    build:
+      context: .
+      target: builder
+    volumes:
+      - ./dist:/app/dist
+    command: npm run build
+
+  # ---------------------------------------------------------------------------
+  # Backend API (Phase C - SaaS)
+  # ---------------------------------------------------------------------------
+  # api:
+  #   build:
+  #     context: ./server
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - NODE_ENV=development
+  #     - DATABASE_URL=postgresql://user:pass@db:5432/pagewhisper
+  #     - REDIS_URL=redis://cache:6379
+  #   depends_on:
+  #     - db
+  #     - cache
+  #   volumes:
+  #     - ./server:/app
+  #     - /app/node_modules
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL Database (Phase C)
+  # ---------------------------------------------------------------------------
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: pagewhisper
+  #     POSTGRES_PASSWORD: pagewhisper_dev
+  #     POSTGRES_DB: pagewhisper
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+
+  # ---------------------------------------------------------------------------
+  # Redis Cache (Phase C)
+  # ---------------------------------------------------------------------------
+  # cache:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+
+# volumes:
+#   postgres_data:
+#   redis_data:

@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "PageWhisper - AI UI Component Extractor",
+  "short_name": "PageWhisper",
+  "version": "1.0.0",
+  "description": "Extract UI components from any webpage and convert them to production-ready code with AI. Supports React, Vue, Angular, Svelte, and more.",
+  "default_locale": "en",
+
+  "author": "Cristina Gómez-Limón",
+  "homepage_url": "https://github.com/cristina-gomez/pagewhisper",
+
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+
+  "optional_permissions": [
+    "unlimitedStorage"
+  ],
+
+  "host_permissions": [
+    "https://openrouter.ai/*"
+  ],
+
+  "action": {
+    "default_popup": "src/ui/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "PageWhisper - Extract UI Components"
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "options_page": "src/ui/options/index.html",
+
+  "background": {
+    "service_worker": "background/serviceWorker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/contentScript.js"],
+      "css": ["content/contentStyles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "icons/*", "_locales/*", "privacy/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://openrouter.ai https://*.openrouter.ai; img-src 'self' data: blob:; font-src 'self' data:;"
+  },
+
+  "offline_enabled": false,
+
+  "minimum_chrome_version": "102"
+}
